@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}{{ page_title }}{% if receiver_live %}<script>window.RECEIVER_LIVE=true;</script>{% endif %}{% endblock %}{% block content %}
+<div class="heading"><p class="eyebrow">NGOs & VOLUNTEERS</p><h1>{{ page_title }}</h1><p>Check available food, contact the donor directly and submit a pickup interest request for record keeping.</p>{% if receiver_live %}<p class="callout" id="live-status">🔄 Live alert checking is on — this page checks for new donations every 10 seconds.</p><div id="new-alert" class="alert success" style="display:none"></div>{% endif %}</div>
+{% if donations %}<section class="cards listing">{% for d in donations %}<article class="card" data-donation-id="{{ d.id }}">
+<div class="cardtop"><span class="emoji-small">🍱</span><span class="pill">{{ d.status }}</span></div><h2>{{ d.food_name }}</h2><p class="muted">Donor: {{ d.donor_name }}</p>
+<ul class="details"><li><b>Quantity:</b> {{ d.quantity }}</li><li><b>Type:</b> {{ d.food_type }}</li><li><b>Prepared:</b> {{ d.prepared_at }}</li><li><b>Pickup location:</b> {{ d.pickup_location }}</li><li><b>Donor contact:</b> {{ d.contact }}</li>{% if d.description %}<li><b>Notes:</b> {{ d.description }}</li>{% endif %}</ul>
+<p class="callout">Receiver: call/message the donor using the contact above to confirm pickup details.</p>
+<form class="request" method="post" action="{{ url_for('contact_donor', donation_id=d.id) }}"><h3>Record pickup interest</h3>
+<p class="callout">Requesting as {{ session.get('display_name') }} ({{ session.get('account_role') }})</p>
+<label>Receiver contact<input name="receiver_contact" required placeholder="Phone/contact"></label>
+<label>Message (optional)<input name="message" placeholder="Planned pickup time"></label><button class="btn small" type="submit" data-confirm="Record your interest in this donation?">I'm interested / pickup request</button></form>
+</article>{% endfor %}</section>{% else %}<div class="empty"><h2>No active donations currently</h2><p>New donations will appear here after donors publish them.</p><a class="btn" href="/donate">Post a donation</a></div>{% endif %}{% if receiver_live %}<script>window.RECEIVER_LIVE=true;</script>{% endif %}{% endblock %}

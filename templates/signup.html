@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Food Rescue Sign Up{% endblock %}{% block content %}
+<section class="heading"><p class="eyebrow">FOOD RESCUE ACCESS</p><h1>Create your account</h1><p>Choose Donor, NGO or Volunteer. Your account role determines which portals and dashboard you can access.</p></section>
+<form class="form-card auth-card" method="post"><div class="form-grid">
+<label class="wide">Name / organization / volunteer team *<input name="display_name" required maxlength="120" autocomplete="name" placeholder="Your name or team"></label>
+<label class="wide">Account type *<select name="role" required><option value="">Choose account type</option><option value="Donor" {% if request.form.get('role',request.args.get('role'))=='Donor' %}selected{% endif %}>Donor</option><option value="NGO" {% if request.form.get('role',request.args.get('role'))=='NGO' %}selected{% endif %}>NGO</option><option value="Volunteer" {% if request.form.get('role',request.args.get('role'))=='Volunteer' %}selected{% endif %}>Volunteer</option></select></label>
+<label class="wide">Email *<input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.org"></label>
+<label>Password *<input type="password" name="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
+<label>Confirm password *<input type="password" name="confirm_password" required minlength="8" autocomplete="new-password"></label>
+</div><button class="btn" type="submit">Create account</button><p class="auth-switch">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p></form>
+{% endblock %}

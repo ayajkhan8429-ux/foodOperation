@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Receiver Portal{% endblock %}{% block content %}
+<section class="heading"><p class="eyebrow">NGO & VOLUNTEER PORTAL · {{ session.get('account_role') }}</p><h1>Welcome, {{ session.get('display_name') }}</h1><p>Find surplus food, contact donors directly, coordinate collection and distribute it to people who need it.</p></section>
+<div class="portal-actions">
+<article class="action-card"><div class="portal-emoji">🔔</div><h2>Food Donation Alerts</h2><p>See newly available donations with quantity, pickup location, preparation time and donor contact.</p><a class="btn" href="/receiver-alerts">Open Alerts</a></article>
+<article class="action-card"><div class="portal-emoji">🍱</div><h2>Receive / Request Food</h2><p>Choose a donation, enter your NGO or volunteer details to record interest, and contact the donor to arrange pickup.</p><a class="btn pale" href="/available">Find & Request Food</a></article>
+</div>
+<div class="notice">This project currently displays alerts on the website. It does not send automatic SMS, WhatsApp or push notifications.</div>
+{% endblock %}

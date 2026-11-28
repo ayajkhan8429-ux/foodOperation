@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Donation Receipt Status{% endblock %}{% block content %}
+<section class="heading"><p class="eyebrow">PRIVATE DONOR STATUS</p><h1>Your donation status</h1><p>This private link shows the receipt confirmation for this donation.</p></section>
+<section class="table-section donor-status-card"><h2>{{ donation.food_name }} · {{ donation.quantity }}</h2><p><b>Donor:</b> {{ donation.donor_name }}</p><p><b>Your contact:</b> {{ donation.contact }}</p><p><b>Pickup location:</b> {{ donation.pickup_location }}</p><p><b>Donation status:</b> {{ donation.status }}</p>
+<hr><h3>Receipt confirmation</h3>{% if receipt and receipt.receiver_confirmed_at %}<p class="receipt-confirmed"><b>Received and confirmed</b> by {{ receipt.ngo_name }} ({{ receipt.receiver_role or 'NGO / Volunteer' }}) on {{ receipt.receiver_confirmed_at }}.</p>{% elif receipt %}<p class="receipt-pending">{{ receipt.ngo_name }} has started a receipt record. Waiting for their confirmation.</p>{% else %}<p class="receipt-pending">Waiting for an NGO or volunteer to collect and confirm receipt.</p>{% endif %}
+{% if receipt %}<p><b>Distribution status:</b> {{ receipt.status }}{% if receipt.distribution_area %}<br><b>Distribution area:</b> {{ receipt.distribution_area }}{% endif %}</p>{% endif %}</section>
+<p><a class="btn pale" href="{{ url_for('donate') }}">Post another donation</a></p>
+{% endblock %}

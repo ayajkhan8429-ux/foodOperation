@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Donate Food{% endblock %}{% block content %}
+<div class="heading"><p class="eyebrow">DONOR DETAILS</p><h1>Post a food donation</h1><p>Signed in as {{ session.get('display_name') }}. Provide accurate location and contact details so NGOs and volunteers can arrange collection.</p></div>
+<form class="form-card" method="post"><div class="form-grid">
+<label>Donor / restaurant name *<input name="donor_name" required value="{{ session.get('display_name','') }}" readonly></label>
+<label>Food name *<input name="food_name" required value="{{ data.get('food_name','') }}" placeholder="e.g. meal packets"></label>
+<label>Quantity *<input name="quantity" required value="{{ data.get('quantity','') }}" placeholder="e.g. 12 packets"></label>
+<label>Food type *<select name="food_type" required><option value="">Select type</option>{% for t in ['Cooked vegetarian','Cooked non-vegetarian','Packaged food','Fresh produce','Uncooked ingredients'] %}<option {% if data.get('food_type')==t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+<label>Prepared date/time *<input name="prepared_at" type="datetime-local" required value="{{ data.get('prepared_at','') }}"></label>
+<label>Donor phone/contact *<input name="contact" required value="{{ data.get('contact','') }}" placeholder="Phone for pickup coordination"></label>
+<label class="wide">Pickup location/address *<input name="pickup_location" required value="{{ data.get('pickup_location','') }}" placeholder="Street, area, landmark, city"></label>
+<label class="wide">Other details<textarea name="description" rows="3" placeholder="Storage, pickup timing, instructions">{{ data.get('description','') }}</textarea></label>
+</div><p class="hint">Contact number and pickup location will be visible to receivers in this demo. Avoid sharing private information beyond what is needed for pickup.</p>
+<button class="btn" type="submit">Publish donation</button></form>{% endblock %}

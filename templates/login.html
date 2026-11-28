@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}NGO / Volunteer Login{% endblock %}{% block content %}
+<section class="heading"><p class="eyebrow">ACCOUNT ACCESS</p><h1>Welcome back</h1><p>Sign in as a Donor, NGO or Volunteer to open your role-specific portal and dashboard.</p></section>
+<form class="form-card auth-card" method="post"><div class="form-grid">
+<label class="wide">Email *<input type="email" name="email" required autocomplete="email" placeholder="you@example.org"></label>
+<label class="wide">Password *<input type="password" name="password" required autocomplete="current-password"></label>
+</div><button class="btn" type="submit">Sign in</button><p class="auth-switch">New to Food Rescue? <a href="{{ url_for('signup') }}">Create a Donor, NGO or Volunteer account</a></p></form>
+{% endblock %}
